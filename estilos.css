@@ -1,0 +1,90 @@
+:root {
+  --rosa: #d72e59;
+  --rosa-oscuro: #b92348;
+  --verde: #1f7560;
+  --menta: #e7f6e6;
+  --tinta: #202522;
+  --tinta-suave: #5c6560;
+  --borde: #d8e5da;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--tinta);
+  background: #fff;
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--verde); }
+a:hover { color: var(--rosa-oscuro); }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.25rem); font-weight: 750; }
+h3 { font-size: 1.15rem; letter-spacing: 0; }
+p { margin: 0; }
+.ancho { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+.cabecera { background: var(--menta); }
+.cabecera .ancho {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding-block: 0.75rem;
+}
+.cabecera img { width: 58px; }
+.cabecera nav { display: flex; gap: 0.25rem 1.5rem; flex-wrap: wrap; justify-content: flex-end; }
+.cabecera nav a, .pie a { color: inherit; text-decoration: none; padding-block: 0.6rem; }
+.cabecera nav a:hover, .pie a:hover { text-decoration: underline; }
+
+.inicio { background: var(--menta); padding-block: 1.5rem 4rem; }
+.inicio .ancho { display: grid; gap: 2rem; align-items: center; }
+.inicio p { font-size: 1.2rem; color: var(--tinta-suave); margin-top: 1.1rem; max-width: 34ch; }
+.tiendas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.tiendas a {
+  min-width: 150px; padding: 0.6rem 1.25rem; border-radius: 14px; border: 1.5px solid #7d8983;
+  color: var(--tinta); font-weight: 700; line-height: 1.25; text-decoration: none;
+}
+.tiendas a[href] { background: var(--rosa); border-color: var(--rosa); color: #fff; }
+.tiendas a[href]:hover { background: var(--rosa-oscuro); }
+.tiendas small { display: block; font-size: 0.8rem; font-weight: 500; }
+.inicio img { border-radius: 28px; width: 100%; }
+
+.bloque { padding-block: 4rem; }
+.categorias { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2rem; padding: 0; list-style: none; }
+.categorias li { border: 1px solid var(--borde); border-radius: 22px; padding: 1.25rem; text-align: center; font-weight: 650; }
+.categorias img { height: 110px; width: 100%; object-fit: contain; margin-bottom: 0.75rem; }
+
+.app { background: var(--menta); }
+.app .ancho { display: grid; gap: 2.5rem; align-items: center; }
+.app .pantalla { width: min(290px, 78vw); margin-inline: auto; border-radius: 30px; border: 8px solid var(--tinta); }
+.lista { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.lista p, .duo p { color: var(--tinta-suave); margin-top: 0.3rem; }
+.duo p { margin-top: 0.75rem; }
+
+.duo { display: grid; gap: 2.5rem; }
+.duo a { display: inline-block; margin-top: 0.75rem; font-weight: 650; }
+.ia { display: flex; gap: 1.25rem; align-items: flex-start; }
+.ia img { width: 84px; flex: none; }
+
+.legal { padding-block: 2.5rem 4rem; }
+.legal > * { max-width: 68ch; }
+.legal h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+.legal h2 { font-size: 1.3rem; margin-top: 2.25rem; letter-spacing: -0.01em; }
+.legal p, .legal ul, .legal ol { margin: 0.75rem 0 0; }
+.legal ul, .legal ol { padding-left: 1.3rem; }
+.legal li + li { margin-top: 0.45rem; }
+.legal .fecha { color: var(--tinta-suave); font-size: 0.95rem; }
+
+.pie { border-top: 1px solid var(--borde); padding-block: 1.5rem 2.5rem; color: var(--tinta-suave); font-size: 0.95rem; }
+.pie .ancho { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; }
+.pie span { margin-right: auto; }
+
+@media (min-width: 760px) {
+  .inicio { padding-block: 2rem 5rem; }
+  .inicio .ancho { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .categorias { grid-template-columns: repeat(4, 1fr); }
+  .app .ancho { grid-template-columns: 320px 1fr; gap: 4.5rem; }
+  .duo { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .bloque { padding-block: 5rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
